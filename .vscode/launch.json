@@ -8,8 +8,8 @@
             "type": "lldb",
             "request": "launch",
             "name": "Launch 'hypervisor'",
-            "program": "bash",
-            "args": ["scripts/build.sh"],
+            "program": "just",
+            "args": ["run"],
             "cwd": "${workspaceFolder}",
             "console": "internalConsole",
             "internalConsoleOptions": "openOnSessionStart"

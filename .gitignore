@@ -1,4 +1,3 @@
 /target
 hypervisor.elf
 qemu.log
-scripts/qemu.log
