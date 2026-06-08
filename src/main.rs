@@ -33,7 +33,7 @@ fn main() -> ! {
         let bss_size = (&raw mut __bss_end as usize) - (&raw mut __bss as usize);
         core::ptr::write_bytes(bss_start, 0, bss_size);
 
-        asm!("csrw stvec, {}", in(reg) trap::trap_handler as usize);
+        asm!("csrw stvec, {}", in(reg) trap::trap_handler as *const () as usize);
         
         asm!("unimp");
     }
