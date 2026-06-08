@@ -5,9 +5,13 @@ SECTIONS {
 
     .text :{
         KEEP(*(.text.boot));
-        *(.text .text.*);
+        /* stvec requires a 4-byte aligned base; its low two bits are the
+           trap MODE field. Place .text.stvec (aligned) before the greedy
+           `*(.text.*)` glob so the alignment is actually applied to it
+           rather than the section being swallowed by the glob first. */
         . = ALIGN(4);
-        *(.text.stvec);
+        KEEP(*(.text.stvec));
+        *(.text .text.*);
     }
 
     .rodata : ALIGN(4) {
